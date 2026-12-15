@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 536" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="day" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".55" stop-color="#eef5ff"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <radialGradient id="reflection" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#4787ff" stop-opacity=".7"/>
+      <stop offset=".62" stop-color="#9ec6ff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="one" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".29" stop-color="#99c1ff" stop-opacity=".94"/>
+      <stop offset=".7" stop-color="#4289fa"/>
+      <stop offset="1" stop-color="#bcd9ff" stop-opacity=".06"/>
+    </linearGradient>
+    <linearGradient id="two" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".29" stop-color="#67a6ff" stop-opacity=".94"/>
+      <stop offset=".7" stop-color="#1a5ae2"/>
+      <stop offset="1" stop-color="#bcd9ff" stop-opacity=".06"/>
+    </linearGradient>
+    <linearGradient id="three" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".29" stop-color="#4f8ffe" stop-opacity=".94"/>
+      <stop offset=".7" stop-color="#1543bc"/>
+      <stop offset="1" stop-color="#bcd9ff" stop-opacity=".06"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="1" x2="0.46736" y2="1.32232">
+      <stop offset="0" stop-color="#fff" stop-opacity=".9"/>
+      <stop offset=".013" stop-color="#fff" stop-opacity=".32"/>
+      <stop offset=".24" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="536" fill="url(#day)"/>
+  <rect x="495" y="16.08" width="1341.9" height="589.6" fill="url(#reflection)"/>
+  <path d="M663 536l536-536h241v536Z" fill="url(#one)"/>
+  <path d="M663 536l536-536h241v536Z" fill="url(#edge)"/>
+  <path d="M859 536l536-536h241v536Z" fill="url(#two)"/>
+  <path d="M859 536l536-536h241v536Z" fill="url(#edge)"/>
+  <path d="M1055 536l536-536h241v536Z" fill="url(#three)"/>
+  <path d="M1055 536l536-536h241v536Z" fill="url(#edge)"/>
+  <rect y="356" width="1440" height="180" fill="url(#fade)"/>
+</svg>

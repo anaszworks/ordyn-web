@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1440 1060" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="field" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".16" stop-color="#fbfdff"/>
+      <stop offset=".46" stop-color="#dfecff"/>
+      <stop offset=".63" stop-color="#b3d2ff"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <radialGradient id="light" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".6" stop-color="#fff" stop-opacity=".91"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="diffusion" gradientTransform="translate(.03 0) scale(2 1)" cx="-0.03" cy="0.53" r="0.5">
+      <stop offset="0" stop-color="#2463ff" stop-opacity=".94"/>
+      <stop offset=".27" stop-color="#4886ff" stop-opacity=".67"/>
+      <stop offset=".55" stop-color="#77abff" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#c8e5ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".29" stop-color="#e7f3ff" stop-opacity=".7"/>
+      <stop offset=".57" stop-color="#86b8ff" stop-opacity=".7"/>
+      <stop offset=".86" stop-color="#2664ee" stop-opacity=".83"/>
+      <stop offset="1" stop-color="#679bff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="far-edge" x1="0" y1="0" x2="-0.455" y2="0.707">
+      <stop offset="0" stop-color="#fff" stop-opacity=".94"/>
+      <stop offset=".028" stop-color="#fff" stop-opacity=".16"/>
+      <stop offset=".14" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="middle" gradientUnits="userSpaceOnUse" x1="0" y1="282" x2="0" y2="773">
+      <stop offset="0" stop-color="#3875f0" stop-opacity=".05"/>
+      <stop offset=".55" stop-color="#2563eb" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#0a45d8" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="middle-edge" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 282) scale(330 491)" x1="0" y1="0" x2="-0.463" y2="0.689">
+      <stop offset="0" stop-color="#f0fbff" stop-opacity=".88"/>
+      <stop offset=".08" stop-color="#a2d2ff" stop-opacity=".4"/>
+      <stop offset=".34" stop-color="#6aa8ff" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Anchor the original paints independently of the extended fold. -->
+    <linearGradient id="near" gradientUnits="userSpaceOnUse" x1="0" y1="424" x2="0" y2="852">
+      <stop offset="0" stop-color="#1459f1"/>
+      <stop offset=".46" stop-color="#84b8ff"/>
+      <stop offset="1" stop-color="#e2f2ff" stop-opacity=".03"/>
+    </linearGradient>
+    <linearGradient id="near-edge" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 424) scale(264 428)" x1="0" y1="0" x2="-0.447" y2="0.724">
+      <stop offset="0" stop-color="#fff" stop-opacity=".92"/>
+      <stop offset=".012" stop-color="#fff" stop-opacity=".28"/>
+      <stop offset=".24" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="low" gradientTransform="translate(-.128 0) scale(1.674 1)" cx="0.19" cy="0.53" r="0.46">
+      <stop offset="0" stop-color="#164fd4" stop-opacity=".64"/>
+      <stop offset="1" stop-color="#4071ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".25" stop-color="#fff" stop-opacity=".98"/>
+      <stop offset=".56" stop-color="#fff" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".62" stop-color="#fff" stop-opacity=".87"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <path id="middle-plane" d="M0 282L778 1060H0Z"/>
+    <path id="near-plane" d="M0 424L636 1060H0Z"/>
+    <g id="folds">
+      <rect y="92" width="570" height="878" fill="url(#diffusion)"/>
+      <path id="distant" d="M0 140l424 424v235H0Z" fill="url(#far)"/>
+      <path d="M0 140l424 424v235H0Z" fill="url(#far-edge)"/>
+      <use xlink:href="#middle-plane" fill="url(#middle)"/>
+      <use xlink:href="#middle-plane" fill="url(#middle-edge)"/>
+      <use xlink:href="#near-plane" fill="url(#near)"/>
+      <use xlink:href="#near-plane" fill="url(#near-edge)"/>
+      <rect y="373" width="416" height="560" fill="url(#low)"/>
+    </g>
+  </defs>
+  <rect width="1440" height="1060" fill="url(#field)"/>
+  <rect x="72" y="-84.8" width="1296" height="826.8" fill="url(#light)"/>
+  <use xlink:href="#folds"/>
+  <use xlink:href="#folds" transform="translate(1440 0) scale(-1 1)"/>
+  <rect width="1440" height="420" fill="url(#sky)"/>
+  <rect y="649" width="1440" height="411" fill="url(#fade)"/>
+</svg>

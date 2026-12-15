@@ -1,0 +1,48 @@
+html { --bar-height: 72px; scroll-padding-top: var(--bar-height) }
+/* Keep the approved Hero position independent of the fixed bar. */
+#root::before { content: ''; display: block; height: 94px }
+.site-bar {
+  position: fixed; inset: 0 0 auto; height: var(--bar-height);
+  z-index: 100;
+  background: rgb(255 255 255 / .94);
+  border-bottom: 1px solid rgb(16 21 34 / .07);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-bar {
+    background: rgb(255 255 255 / .80);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+}
+.site-bar .masthead { height: 100%; padding: 0 }
+.back-top {
+  position: fixed; z-index: 90;
+  right: max(22px, env(safe-area-inset-right));
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: white; color: var(--blue);
+  box-shadow: inset 0 0 0 1px #d5deeb, 0 4px 16px #0f2e711c;
+  visibility: hidden; opacity: 0; pointer-events: none;
+}
+.back-top.visible { visibility: visible; opacity: 1; pointer-events: auto }
+.back-top:hover { background: var(--blue); color: white }
+@media (max-width: 740px) {
+  html { --bar-height: 64px }
+  #root::before { height: 80px }
+  .site-bar .masthead nav { inset: calc(100% + 9px) 0 auto }
+}
+@media (max-width: 360px) {
+  .site-bar .masthead { gap: 3px }
+  .site-bar .compact { white-space: nowrap; padding-inline: 9px }
+}
+@media (max-width: 1100px) {
+  .back-top { right: max(8px, env(safe-area-inset-right)); bottom: calc(12px + env(safe-area-inset-bottom)) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .back-top {
+    transform: translateY(8px);
+    transition: opacity .22s, transform .26s, translate .18s, visibility .26s, color .2s, background-color .2s;
+  }
+  .back-top.visible { transform: translateY(0) }
+}

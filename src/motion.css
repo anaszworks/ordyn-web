@@ -1,0 +1,48 @@
+/* The default state is fully composed and readable without motion. */
+.lead-line { color: inherit }
+.answer { display: grid; grid-template-rows: 1fr }
+.answer > div { overflow: hidden }
+.answer[aria-hidden=true] { grid-template-rows: 0fr; visibility: hidden }
+.questions svg { flex-shrink: 0 }
+.questions button[aria-expanded=true] svg { transform: rotate(180deg) }
+.connector::before { transform-origin: left center; transform: scaleX(var(--trace, 1)) }
+@media (max-width: 620px) {
+  .connector::before { transform-origin: top; transform: scaleY(var(--trace, 1)) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero::before { translate: 0 var(--drift, 0px) }
+  .plate::after { translate: var(--return, 0px) 0 }
+  .closing { position: relative; isolation: isolate; background-image: none }
+  .closing::before {
+    content: ''; position: absolute; z-index: -1; inset: 0;
+    background: url(/closing.svg) no-repeat;
+    background-size: inherit; background-position: inherit;
+    transform-origin: right center; transform: scaleX(var(--plane, 1));
+  }
+  .answer { transition: grid-template-rows .38s cubic-bezier(.22,.75,.22,1), visibility .38s }
+  .questions button { transition: color .2s, padding-bottom .38s cubic-bezier(.22,.75,.22,1) }
+  .questions svg { transition: transform .38s cubic-bezier(.22,.75,.22,1) }
+  .button, nav a { transition: color .2s, translate .22s ease-out, background-color .22s, box-shadow .22s }
+  .button svg { transition: transform .32s cubic-bezier(.22,.75,.22,1) }
+  .button:active { translate: 0 1px }
+  .features img { transition: translate .5s cubic-bezier(.22,.75,.22,1) }
+  .masthead nav.open { animation: menu-in .24s ease-out }
+  @keyframes menu-in { from { opacity: 0; transform: translateY(-6px) } }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .button:hover:not(:active) { translate: 0 -2px }
+  .primary:hover svg { transform: translateX(3px) }
+  .compact:hover svg { transform: translate(2px,-2px) }
+  nav a { position: relative }
+  nav a::after {
+    content: ''; height: 1px; position: absolute; inset: auto 0 0;
+    transform: scaleX(0); transform-origin: right; background: currentColor;
+    transition: transform .28s cubic-bezier(.2,.75,.2,1);
+  }
+  nav a:hover::after { transform: scaleX(1); transform-origin: left }
+  .demo-link:hover { text-decoration: none }
+  .features article:hover img { translate: 0 -5px }
+  .features article:hover .physical, .features article:hover .converted { translate: 5px -3px }
+  .features article:hover .available, .features article:hover .linked { translate: -5px -6px }
+}
+#how-it-works { background: #0d1424 }
